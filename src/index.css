@@ -1630,7 +1630,9 @@ em {
   z-index: 80;
   display: grid;
   place-items: start center;
-  padding: 12vh 16px 16px;
+  padding: min(12vh, 96px) 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: rgb(18 17 15 / 0.42);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -1638,7 +1640,11 @@ em {
 }
 
 .palette {
+  display: flex;
+  flex-direction: column;
   width: min(560px, 100%);
+  max-height: calc(100vh - min(12vh, 96px) - 16px);
+  max-height: calc(100dvh - min(12vh, 96px) - 16px);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -1671,7 +1677,10 @@ em {
 
 .palette-list {
   display: grid;
+  min-height: 0;
   padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .palette-option {
