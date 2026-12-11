@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Hero } from "./components/Hero";
 import { Projects } from "./components/Projects";
 import { ExperienceTimeline } from "./components/ExperienceTimeline";
@@ -6,12 +7,20 @@ import { Now } from "./components/Now";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { Blog } from "./components/Blog";
+import { SiteNav } from "./components/SiteNav";
+import { initReveal } from "./lib/reveal";
 
-export default function App() {
-  if (window.location.pathname === "/blog" || window.location.pathname.startsWith("/blog/")) return <Blog />;
+function isBlogPath() {
+  return window.location.pathname === "/blog" || window.location.pathname.startsWith("/blog/");
+}
+
+function Home() {
+  useEffect(() => initReveal(), []);
+
   return (
-    <main className="signal-shell min-h-screen">
-      <div className="signal-container">
+    <>
+      <SiteNav />
+      <main id="content" className="page" tabIndex={-1}>
         <Hero />
         <Projects />
         <Toolkit />
@@ -19,7 +28,11 @@ export default function App() {
         <Now />
         <Contact />
         <Footer />
-      </div>
-    </main>
+      </main>
+    </>
   );
+}
+
+export default function App() {
+  return isBlogPath() ? <Blog /> : <Home />;
 }
