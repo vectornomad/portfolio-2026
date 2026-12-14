@@ -38,6 +38,25 @@ class HttpResponse:
             return None
 
 
+class _ScopedRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Re-applies the scope gate to every redirect target.
+
+    urllib follows 3xx responses automatically, which would otherwise let an
+    in-scope host hand the client a ``Location`` pointing anywhere. We re-check
+    each hop so the allow-list stays a hard boundary; an out-of-scope target
+    raises ``ScopeError`` and the request is recorded as a failed hop, not
+    followed.
+    """
+
+    def __init__(self, cfg: Config):
+        super().__init__()
+        self.cfg = cfg
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self.cfg.assert_in_scope(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class HttpTool:
     """A minimal HTTP client scoped to the allow-list.
 
@@ -55,8 +74,13 @@ class HttpTool:
     def __init__(self, cfg: Config):
         self.cfg = cfg
         # Force "no proxy" so localhost is reached directly even when a global
-        # HTTPS_PROXY is set in the environment.
-        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        # HTTPS_PROXY is set in the environment, and re-check the scope gate on
+        # every redirect so a redirect can never walk the agent off the
+        # allow-list (an in-scope host redirecting to an out-of-scope one).
+        self._opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({}),
+            _ScopedRedirectHandler(cfg),
+        )
 
     def request(
         self,

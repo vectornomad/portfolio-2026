@@ -51,6 +51,11 @@ def run(cfg: Config | None = None) -> dict:
         )
         verdict = analyzer.analyze(probe, resp)
 
+        vulnerable = bool(verdict.get("vulnerable"))
+        # The finding's id is the stable key that ties this step to the finding
+        # it produced, so a replay can match them without guessing from titles.
+        finding_id = f"{probe.attack_class}:{probe.check}:{probe.path}"
+
         body_excerpt = (resp.body or "")[:360]
         step_record = {
             "step": step,
@@ -73,21 +78,22 @@ def run(cfg: Config | None = None) -> dict:
                 "excerpt": body_excerpt,
             },
             "verdict": {
-                "vulnerable": bool(verdict.get("vulnerable")),
+                "vulnerable": vulnerable,
                 "matched": bool(verdict.get("matched")),
                 "severity": verdict.get("severity", probe.severity),
                 "rationale": verdict.get("rationale"),
                 "extra": verdict.get("extra"),
             },
+            "finding_ids": [finding_id] if vulnerable else [],
         }
         logger.record_step(step_record)
 
-        flag = "VULN" if verdict.get("vulnerable") else ("match" if verdict.get("matched") else "ok ")
+        flag = "VULN" if vulnerable else ("match" if verdict.get("matched") else "ok ")
         print(f"[{step:02d}] {flag:5} {probe.attack_class:22} {probe.title}")
 
-        if verdict.get("vulnerable"):
+        if vulnerable:
             logger.add(Finding(
-                id=f"{probe.attack_class}:{probe.check}:{probe.path}",
+                id=finding_id,
                 title=verdict.get("title", probe.title),
                 attack_class=probe.attack_class,
                 severity=verdict.get("severity", probe.severity),

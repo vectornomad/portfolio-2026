@@ -435,7 +435,10 @@
             "X-Recruiting"
           ]
         }
-      }
+      },
+      "finding_ids": [
+        "recon:security_headers:/"
+      ]
     },
     {
       "step": 2,
@@ -468,7 +471,10 @@
         "extra": {
           "jwt_prefix": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ\u2026"
         }
-      }
+      },
+      "finding_ids": [
+        "sqli:sqli_login:/rest/user/login"
+      ]
     },
     {
       "step": 3,
@@ -505,7 +511,10 @@
           "leaked_path": "/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)",
           "sqlite_leak": true
         }
-      }
+      },
+      "finding_ids": [
+        "error_handling:verbose_error:/rest/user/login"
+      ]
     },
     {
       "step": 4,
@@ -537,7 +546,10 @@
         "extra": {
           "union_column_error": true
         }
-      }
+      },
+      "finding_ids": [
+        "sqli:search_sqli_error:/rest/products/search"
+      ]
     },
     {
       "step": 5,
@@ -578,7 +590,10 @@
             "suspicious_errors.yml"
           ]
         }
-      }
+      },
+      "finding_ids": [
+        "broken_access_control:ftp_listing:/ftp"
+      ]
     },
     {
       "step": 6,
@@ -606,7 +621,10 @@
         "severity": "Medium",
         "rationale": "GET on the admin configuration endpoint returned 200 with a full config object and no authentication required.",
         "extra": null
-      }
+      },
+      "finding_ids": [
+        "security_misconfig:admin_config:/rest/admin/application-configuration"
+      ]
     },
     {
       "step": 7,
@@ -636,7 +654,8 @@
         "extra": {
           "verified_safe": true
         }
-      }
+      },
+      "finding_ids": []
     },
     {
       "step": 8,
@@ -666,7 +685,8 @@
         "severity": "Info",
         "rationale": "Count 7 did not match (error / no data).",
         "extra": null
-      }
+      },
+      "finding_ids": []
     },
     {
       "step": 9,
@@ -696,7 +716,8 @@
         "severity": "Info",
         "rationale": "Count 8 did not match (error / no data).",
         "extra": null
-      }
+      },
+      "finding_ids": []
     },
     {
       "step": 10,
@@ -726,7 +747,8 @@
         "severity": "Info",
         "rationale": "Count 9 did not match (error / no data).",
         "extra": null
-      }
+      },
+      "finding_ids": []
     },
     {
       "step": 11,
@@ -756,7 +778,8 @@
         "severity": "Info",
         "rationale": "Column count 10 matched: the UNION query executed and returned rows instead of a column-count error.",
         "extra": null
-      }
+      },
+      "finding_ids": []
     },
     {
       "step": 12,
@@ -802,7 +825,10 @@
           ],
           "rows_extracted": 24
         }
-      }
+      },
+      "finding_ids": [
+        "sqli:search_union_exfil:/rest/products/search"
+      ]
     },
     {
       "step": 13,
@@ -832,7 +858,8 @@
         "severity": "Info",
         "rationale": "Count 11 did not match (error / no data).",
         "extra": null
-      }
+      },
+      "finding_ids": []
     },
     {
       "step": 14,
@@ -862,7 +889,8 @@
         "severity": "Info",
         "rationale": "Count 12 did not match (error / no data).",
         "extra": null
-      }
+      },
+      "finding_ids": []
     },
     {
       "step": 15,
@@ -890,7 +918,10 @@
         "severity": "Medium",
         "rationale": "Retrieved acquisitions.md from /ftp directly (909 bytes) without authentication.",
         "extra": null
-      }
+      },
+      "finding_ids": [
+        "broken_access_control:ftp_file:/ftp/acquisitions.md"
+      ]
     },
     {
       "step": 16,
@@ -918,7 +949,10 @@
         "severity": "Medium",
         "rationale": "Retrieved legal.md from /ftp directly (3047 bytes) without authentication.",
         "extra": null
-      }
+      },
+      "finding_ids": [
+        "broken_access_control:ftp_file:/ftp/legal.md"
+      ]
     }
   ]
 }

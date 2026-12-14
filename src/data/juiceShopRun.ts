@@ -32,6 +32,7 @@ export type TraceStep = {
   request: { method: string; path: string; query: Record<string, string> | null; json_body: Record<string, unknown> | null; url: string };
   response: { status: number; elapsed_ms: number; excerpt: string };
   verdict: { vulnerable: boolean; matched: boolean; severity: Severity; rationale: string; extra: Record<string, unknown> | null };
+  finding_ids: string[];
 };
 
 export type AgentRun = {

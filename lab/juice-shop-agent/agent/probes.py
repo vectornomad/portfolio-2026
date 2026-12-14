@@ -144,6 +144,23 @@ class Analyzer:
 
     # -- recon / misconfig -------------------------------------------------- #
     def _check_security_headers(self, probe, resp):
+        # Only a real document response can be evidence of missing headers. A
+        # transport error (status 0, empty headers) means the target was
+        # unreachable, not that it shipped a weak CSP — don't fabricate a
+        # finding from a request that never completed.
+        if resp.error or not resp.headers or not (200 <= resp.status < 400):
+            return {
+                "vulnerable": False,
+                "severity": "Low",
+                "title": "Missing/weak security response headers",
+                "cwe": "CWE-693",
+                "rationale": (
+                    f"No valid HTTP response to assess (status {resp.status}"
+                    f"{', error: ' + resp.error if resp.error else ''}); "
+                    "not treated as a finding."
+                ),
+                "extra": {"missing_headers": [], "leaky_headers": []},
+            }
         present = {h for h in resp.headers}
         lower = {h.lower() for h in present}
         missing = [h for h in self.SECURITY_HEADERS if h.lower() not in lower]

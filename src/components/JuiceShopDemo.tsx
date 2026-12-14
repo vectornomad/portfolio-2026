@@ -149,18 +149,20 @@ export default function JuiceShopDemo() {
   );
 
   const revealedFindingIds = useMemo(() => {
+    // Each step records the id(s) of the finding it produced, so we reveal a
+    // finding exactly when its originating step has played — matching on a
+    // stable key, not on display titles (which differ between probe and verdict).
     const ids = new Set<string>();
     for (const s of steps.slice(0, cursor)) {
-      if (s.verdict.vulnerable) ids.add(`${s.attack_class}:${s.probe_id}`);
+      for (const id of s.finding_ids ?? []) ids.add(id);
     }
     return ids;
   }, [cursor, steps]);
 
-  const findingsSoFar = useMemo(() => {
-    // A finding is "found" once its endpoint has been probed with a vulnerable verdict.
-    const probedVuln = new Set(steps.slice(0, cursor).filter((s) => s.verdict.vulnerable).map((s) => s.title));
-    return sortedFindings.filter((f) => probedVuln.has(f.title));
-  }, [cursor, steps, sortedFindings]);
+  const findingsSoFar = useMemo(
+    () => sortedFindings.filter((f) => revealedFindingIds.has(f.id)),
+    [sortedFindings, revealedFindingIds],
+  );
 
   useEffect(() => {
     document.title = "Autonomous Juice Shop pentest agent — live demo | Taahirah Denmark";
