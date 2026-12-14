@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/resume.pdf",
+      "destination": "/files/resume.pdf",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
