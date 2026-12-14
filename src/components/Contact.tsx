@@ -7,7 +7,7 @@ const links = [
   { name: "Email", href: `mailto:${email}`, icon: Mail },
   { name: "GitHub", href: "https://github.com/vectornomad", icon: GitBranch },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/taahirah-denmark-4b1441196", icon: Link2 },
-  { name: "Résumé", href: "/resume.pdf", icon: FileText },
+  { name: "Résumé", href: "/files/resume.pdf", icon: FileText },
 ];
 
 export function Contact() {

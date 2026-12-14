@@ -78,7 +78,7 @@ export function Hero() {
               </a>
             </li>
             <li>
-              <a href="/resume.pdf" target="_blank" rel="noreferrer">
+              <a href="/files/resume.pdf" target="_blank" rel="noreferrer">
                 <Download size={15} aria-hidden="true" /> Résumé
               </a>
             </li>
