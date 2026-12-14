@@ -41,6 +41,9 @@ export function Now() {
         <a className="text-link" href="/blog/whatsapp-rcs-imessage-for-ai-agents/">
           Read the messaging channels for AI agents case study <ArrowUpRight size={15} aria-hidden="true" />
         </a>
+        <a className="text-link" href="/lab/juice-shop-agent/">
+          See the autonomous pentest agent demo <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
         <a className="text-link" href="/blog/deposit-reliability-slos-alerting-incident-response/">
           Read the deposit reliability case study <ArrowUpRight size={15} aria-hidden="true" />
         </a>
