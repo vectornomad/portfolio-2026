@@ -7,11 +7,16 @@ import { Now } from "./components/Now";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { Blog } from "./components/Blog";
+import JuiceShopDemo from "./components/JuiceShopDemo";
 import { SiteNav } from "./components/SiteNav";
 import { initReveal } from "./lib/reveal";
 
 function isBlogPath() {
   return window.location.pathname === "/blog" || window.location.pathname.startsWith("/blog/");
+}
+
+function isJuiceShopDemoPath() {
+  return window.location.pathname.startsWith("/lab/juice-shop-agent");
 }
 
 function Home() {
@@ -34,5 +39,6 @@ function Home() {
 }
 
 export default function App() {
+  if (isJuiceShopDemoPath()) return <JuiceShopDemo />;
   return isBlogPath() ? <Blog /> : <Home />;
 }

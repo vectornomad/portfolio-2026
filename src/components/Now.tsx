@@ -38,6 +38,9 @@ export function Now() {
       </div>
 
       <div className="section-links" data-reveal>
+        <a className="text-link" href="/lab/juice-shop-agent/">
+          See the autonomous pentest agent demo <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
         <a className="text-link" href="/blog/deposit-reliability-slos-alerting-incident-response/">
           Read the deposit reliability case study <ArrowUpRight size={15} aria-hidden="true" />
         </a>
