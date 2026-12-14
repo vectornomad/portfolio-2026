@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import type { CSSProperties } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Footer } from "./Footer";
 import { SiteNav } from "./SiteNav";
 import { posts, type Post } from "../data/posts";
@@ -19,8 +20,34 @@ function Article({ post }: { post: Post }) {
       </p>
       <h1>{post.title}</h1>
       <p className="article-lead">{post.excerpt}</p>
+      {post.download && (
+        <p className="article-download">
+          <a className="button button-primary" href={post.download} download>
+            <Download size={16} aria-hidden="true" /> {post.downloadLabel}
+          </a>
+        </p>
+      )}
       <div className="prose">
-        <Markdown>{post.body}</Markdown>
+        <Markdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            table: ({ children }) => (
+              <div className="prose-table">
+                <table>{children}</table>
+              </div>
+            ),
+            a: ({ href, children }) =>
+              href?.startsWith("http") ? (
+                <a href={href} target="_blank" rel="noreferrer">
+                  {children}
+                </a>
+              ) : (
+                <a href={href}>{children}</a>
+              ),
+          }}
+        >
+          {post.body}
+        </Markdown>
       </div>
     </article>
   );

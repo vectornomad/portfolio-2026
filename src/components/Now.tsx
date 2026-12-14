@@ -37,9 +37,14 @@ export function Now() {
         </div>
       </div>
 
-      <a className="text-link section-link" href="/blog/" data-reveal>
-        Read the longer field notes <ArrowUpRight size={15} aria-hidden="true" />
-      </a>
+      <div className="section-links" data-reveal>
+        <a className="text-link" href="/blog/deposit-reliability-slos-alerting-incident-response/">
+          Read the deposit reliability case study <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+        <a className="text-link" href="/blog/">
+          Read the longer field notes <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>
     </section>
   );
 }

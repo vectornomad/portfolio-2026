@@ -11,6 +11,8 @@ type PostFrontmatter = {
   date?: unknown;
   excerpt?: unknown;
   published?: unknown;
+  download?: unknown;
+  downloadLabel?: unknown;
 };
 
 type MarkdownPost = {
@@ -19,6 +21,8 @@ type MarkdownPost = {
   date: string;
   excerpt: string;
   published: boolean;
+  download?: string;
+  downloadLabel?: string;
   body: string;
 };
 
@@ -48,12 +52,28 @@ function parsePost(filePath: string, source: string): MarkdownPost {
     throw new Error(`${filePath}: frontmatter field "published" must be true or false.`);
   }
 
+  const download =
+    frontmatter.download === undefined ? undefined : requireText(frontmatter.download, "download", filePath);
+
+  if (download && !download.startsWith("/files/")) {
+    throw new Error(`${filePath}: frontmatter field "download" must point to a file under /files/.`);
+  }
+
   return {
     slug,
     title: requireText(frontmatter.title, "title", filePath),
     date: requireText(frontmatter.date, "date", filePath),
     excerpt: requireText(frontmatter.excerpt, "excerpt", filePath),
     published: frontmatter.published,
+    ...(download
+      ? {
+          download,
+          downloadLabel:
+            frontmatter.downloadLabel === undefined
+              ? "Download"
+              : requireText(frontmatter.downloadLabel, "downloadLabel", filePath),
+        }
+      : {}),
     body: match[2].trim(),
   };
 }

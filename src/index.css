@@ -782,6 +782,13 @@ em {
   margin-top: 24px;
 }
 
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 24px;
+}
+
 /* ---------- Status pills & chips ---------- */
 
 .status-pill {
@@ -1953,6 +1960,51 @@ em {
   border-radius: 6px;
   background: var(--surface-2);
   font: 0.85em var(--mono);
+}
+
+.prose-table {
+  max-width: 100%;
+  margin: 22px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.prose-table table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.prose-table th,
+.prose-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-table th {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prose-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose-table td:first-child {
+  font-weight: 600;
+}
+
+.article-download {
+  margin: 28px 0 8px;
 }
 
 /* ---------- Scroll reveal ---------- */
