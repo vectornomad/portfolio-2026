@@ -6,6 +6,8 @@ export type Post = {
   date: string;
   excerpt: string;
   published: boolean;
+  download?: string;
+  downloadLabel?: string;
   body: string;
 };
 
