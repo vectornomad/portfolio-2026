@@ -38,6 +38,9 @@ export function Now() {
       </div>
 
       <div className="section-links" data-reveal>
+        <a className="text-link" href="/blog/whatsapp-rcs-imessage-for-ai-agents/">
+          Read the messaging channels for AI agents case study <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
         <a className="text-link" href="/blog/deposit-reliability-slos-alerting-incident-response/">
           Read the deposit reliability case study <ArrowUpRight size={15} aria-hidden="true" />
         </a>
